@@ -1,0 +1,28 @@
+# Keeps the homepage's "This week's bake" card in step with Hotplate: every hour, read the current drop
+# and commit assets/this-week.json if it changed (GitHub Pages then republishes the site).
+name: This week's menu from Hotplate
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: this-week
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save playwright@1.47.2 && npx playwright install --with-deps chromium
+      - run: node scripts/this-week.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- assets/this-week.json; then echo "no change"; exit 0; fi
+          git config user.name "Michael Murray"
+          git config user.email "mdmurray@gmail.com"
+          git commit -m "This week's menu card from Hotplate" -- assets/this-week.json
+          git push
