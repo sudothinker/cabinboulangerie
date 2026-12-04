@@ -3,10 +3,31 @@
   "when": "Pickup or delivery · Fri, Dec 4",
   "orderUrl": "https://www.hotplate.com/cabinboulangerie/0af20b3e-c200-4c05-be87-32345b4bfca4",
   "items": [
-    {"name": "Pain de Campagne", "price": "$12", "photo": "content/images/thumbs/campagne.jpg"},
-    {"name": "Pain Nutritionnel aux Grains", "price": "$12", "photo": "content/images/thumbs/pain-nutritionnel.jpg"},
-    {"name": "Marguerite", "price": "$10", "photo": "content/images/thumbs/marguerite.jpg"},
-    {"name": "Baguette", "price": "$8", "photo": "content/images/thumbs/baguette.jpg"},
-    {"name": "Epi Baguette", "price": "$8", "photo": "content/images/thumbs/epi-baguette.jpg"}
-  ]
+    {
+      "name": "Pain de Campagne",
+      "price": "$12",
+      "photo": "content/images/thumbs/campagne.jpg"
+    },
+    {
+      "name": "Pain Nutritionnel aux Grains",
+      "price": "$12",
+      "photo": "content/images/thumbs/pain-nutritionnel.jpg"
+    },
+    {
+      "name": "Marguerite",
+      "price": "$10",
+      "photo": "content/images/thumbs/marguerite.jpg"
+    },
+    {
+      "name": "Baguette",
+      "price": "$8",
+      "photo": "content/images/thumbs/baguette.jpg"
+    },
+    {
+      "name": "Epi Baguette",
+      "price": "$8",
+      "photo": "content/images/thumbs/epi-baguette.jpg"
+    }
+  ],
+  "closed": true
 }
