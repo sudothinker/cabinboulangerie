@@ -1,7 +1,7 @@
 {
-  "pickup": "2026-12-04",
-  "when": "Pickup or delivery · Fri, Dec 4",
-  "orderUrl": "https://www.hotplate.com/cabinboulangerie/0af20b3e-c200-4c05-be87-32345b4bfca4",
+  "pickup": "2026-12-18",
+  "when": "Pickup or delivery · Fri, Dec 18",
+  "orderUrl": "https://www.hotplate.com/cabinboulangerie/faaf9e5d-f7e0-4fb6-ab6a-c113d584a0b7",
   "items": [
     {
       "name": "Pain de Campagne",
@@ -9,14 +9,24 @@
       "photo": "content/images/thumbs/campagne.jpg"
     },
     {
+      "name": "Pain aux Noix et Figues",
+      "price": "$12",
+      "photo": ""
+    },
+    {
       "name": "Pain Nutritionnel aux Grains",
       "price": "$12",
       "photo": "content/images/thumbs/pain-nutritionnel.jpg"
     },
     {
-      "name": "Marguerite",
-      "price": "$10",
-      "photo": "content/images/thumbs/marguerite.jpg"
+      "name": "Pain au Lait",
+      "price": "$15",
+      "photo": "content/images/thumbs/pain-au-lait.jpg"
+    },
+    {
+      "name": "Petits Pain au Lait aux Pépites de Chocolat",
+      "price": "$4.50",
+      "photo": ""
     },
     {
       "name": "Baguette",
@@ -28,6 +38,5 @@
       "price": "$8",
       "photo": "content/images/thumbs/epi-baguette.jpg"
     }
-  ],
-  "closed": true
+  ]
 }
