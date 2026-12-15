@@ -16,11 +16,27 @@ const PHOTOS = [
   ['pain de campagne', 'campagne'], ['pain nutritionnel', 'pain-nutritionnel'], ['marguerite', 'marguerite'],
   ['epi baguette', 'epi-baguette'], ['baguette au sarrasin', 'baguette-au-sarrasin'], ['baguette', 'baguette'],
   ['pain au sarrasin', 'pain-au-sarrasin'], ['boule de lotus', 'boule-de-lotus'],
-  ['petits pains au lait aux pépites', 'pepites'], ['pain au lait', 'pain-au-lait'],
+  ['pain au lait', 'pain-au-lait'],
 ];
+// Breads that always use their Hotplate photo, even if a local thumbnail would match. Any bread with no local
+// thumbnail also gets its Hotplate photo.
+const HOTPLATE_PHOTO = [/^pain aux noix et figues/i, /^petits? pains? au lait aux pépites/i];
 const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
 
-function photoFor(name) {
+// Hotplate's photo URL (Uploadcare), resized for the 48 px thumbnail.
+function hotplatePhoto(url) {
+  if (!url || !/^https:\/\/[^/]*(ucarecdn\.com|ucarecd\.net)\//.test(url)) return '';
+  return url.replace(/-\/scale_crop\/\d+x\d+\/center\/?$/, '') .replace(/\/?$/, '/') + '-/scale_crop/160x160/center/';
+}
+
+function photoFor(name, hotplate = {}) {
+  const hp = hotplatePhoto(hotplate[name]);
+  if (hp && HOTPLATE_PHOTO.some((re) => re.test(name))) return hp;
+  const local = localPhoto(name);
+  return local || hp;
+}
+
+function localPhoto(name) {
   const n = name.toLowerCase();
   const hit = PHOTOS.filter(([p]) => n.startsWith(p)).sort((a, b) => b[0].length - a[0].length)[0];
   return hit && fs.existsSync(path.join(ROOT, 'content/images/thumbs', hit[1] + '.jpg')) ? 'content/images/thumbs/' + hit[1] + '.jpg' : '';
@@ -39,7 +55,7 @@ function isoDate(text, now = new Date()) {
 }
 
 // The drop page's visible text → { pickup, when, items }.
-export function parseDrop(text, now) {
+export function parseDrop(text, now, hotplate = {}) {
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
   const dateLine = lines.find((l) => /^(pickup|delivery)\b.*\bon\b/i.test(l));
   if (!dateLine) throw new Error('no pickup line on the drop page');
@@ -55,7 +71,7 @@ export function parseDrop(text, now) {
     const name = lines[i - 1];
     if (SKIP.some((re) => re.test(name))) continue;
     const cents = price[2] && price[2] !== '00' ? '.' + price[2] : '';
-    items.push({ name, price: '$' + price[1] + cents, photo: photoFor(name) });
+    items.push({ name, price: '$' + price[1] + cents, photo: photoFor(name, hotplate) });
   }
   if (!items.length) throw new Error('no breads found on the drop page');
   const label = kind.charAt(0).toUpperCase() + kind.slice(1).toLowerCase();
@@ -77,7 +93,10 @@ async function readHotplate() {
     }
     await Promise.all([page.waitForURL(/cabinboulangerie\/[0-9a-f-]{36}/, { timeout: 30000 }), order.click()]);
     await page.getByText(/^\$\d/).first().waitFor({ timeout: 30000 });
-    const drop = parseDrop(await page.innerText('body'));
+    // Each bread's photo on the drop page: alt "Amazing photo of <name>".
+    const photos = Object.fromEntries(await page.$$eval('img[alt^="Amazing photo of "]', (imgs) =>
+      imgs.map((i) => [i.alt.replace(/^Amazing photo of /, '').trim(), i.currentSrc || i.getAttribute('src') || ''])));
+    const drop = parseDrop(await page.innerText('body'), undefined, photos);
     return { ...drop, orderUrl: page.url().split('?')[0] };
   } finally {
     await browser.close();
