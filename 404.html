@@ -8,7 +8,7 @@
 <script>
   // Old addresses from the Ghost site: each bread had its own page (/pain-au-lait/), and the menu was /tag/menu/.
   // Send them to the bread's card on the menu; anything else goes home.
-  var BREADS = {"baguette-au-sarrasin":1,"boule-de-lotus":1,"brioche":1,"epi-baguette":1,"la-baguette":1,"marguerite":1,"pain-au-lait":1,"pain-au-sarrasin":1,"pain-de-campagne":1,"pain-de-petit-epeautre-aux-noix":1,"pain-de-tradition-a-la-semoule":1,"pain-nutritionnel-aux-grains":1,"petite-pain-depeautre":1};
+  var BREADS = {"baguette-au-sarrasin":1,"boule-de-lotus":1,"brioche":1,"epi-baguette":1,"la-baguette":1,"marguerite":1,"pain-au-lait":1,"pain-au-sarrasin":1,"pain-de-campagne":1,"pain-aux-noix-et-figues":1,"pain-de-petit-epeautre-aux-noix":1,"pain-de-tradition-a-la-semoule":1,"pain-nutritionnel-aux-grains":1,"petite-pain-depeautre":1};
   var slug = location.pathname.replace(/^\/+|\/+$/g, "").split("/")[0];
   if (BREADS[slug]) location.replace("/menu/#" + slug);
   else if (slug === "tag") location.replace("/menu/" + location.hash);
