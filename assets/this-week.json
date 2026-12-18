@@ -38,5 +38,6 @@
       "price": "$8",
       "photo": "content/images/thumbs/epi-baguette.jpg"
     }
-  ]
+  ],
+  "closed": true
 }
